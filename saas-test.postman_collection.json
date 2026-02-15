@@ -1,0 +1,302 @@
+{
+  "info": {
+    "_postman_id": "12f26f59-10ee-4503-9b43-6159b96edb89",
+    "name": "saas-test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30331308",
+    "_collection_link": "https://go.postman.co/collection/30331308-12f26f59-10ee-4503-9b43-6159b96edb89?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Company Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"company_name\": \"Acme Corp\",\r\n  \"company_email\": \"company@acme.com\",\r\n  \"admin_name\": \"John Doe\",\r\n  \"admin_email\": \"john@acme.com\",\r\n  \"admin_password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/company/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "company",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"user_email\": \"john@acme.com\",\r\n  \"user_password\": \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Plans",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|WYSFrNfueQeBEKRODa7oHwGlc9cusbxIWavfjEAr8232cf00",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"user_email\": \"john@acme.com\",\r\n  \"user_password\": \"password123\"\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/plans",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "plans"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "subscribe",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|WYSFrNfueQeBEKRODa7oHwGlc9cusbxIWavfjEAr8232cf00",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"plan_id\": 1\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/subscribe",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "subscribe"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create New User",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|WYSFrNfueQeBEKRODa7oHwGlc9cusbxIWavfjEAr8232cf00",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"name\": \"Bob Wilson\",\r\n  \"email\": \"bob@acme.com\",\r\n  \"password\": \"secure123\",\r\n  \"role\": \"staff\"\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/company/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "company",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Features",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|WYSFrNfueQeBEKRODa7oHwGlc9cusbxIWavfjEAr8232cf00",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"plan_id\": 1\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/features",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "features"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Company Users",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "2|WYSFrNfueQeBEKRODa7oHwGlc9cusbxIWavfjEAr8232cf00",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"plan_id\": 1\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/company/users",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "company",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
